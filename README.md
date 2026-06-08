@@ -6,14 +6,14 @@ Projeto de análise sobre o banco de dados de um restaurante, construído com My
 
 São seis tabelas relacionadas:
 
-| Tabela             | O que guarda                                                                 |
+| Tabela | O que guarda |
 | ------------------ | ---------------------------------------------------------------------------- |
-| `clientes`       | Cadastro de clientes (nome, CPF, contato, data de cadastro)                  |
-| `funcionarios`   | Equipe do restaurante, com cargo, salário e data de admissão               |
-| `produtos`       | Cardápio, com preço e categoria (Prato Principal, Aperitivo, Bebida, etc.) |
-| `pedidos`        | Cada pedido feito, ligando cliente, funcionário e produto                   |
-| `info_produtos`  | Ingredientes e fornecedor de cada produto                                    |
-| `backup_pedidos` | Cópia de segurança da tabela de pedidos                                    |
+| `clientes` | Cadastro de clientes (nome, CPF, contato, data de cadastro) |
+| `funcionarios` | Equipe do restaurante, com cargo, salário e data de admissão |
+| `produtos` | Cardápio, com preço e categoria (Prato Principal, Aperitivo, Bebida, etc.) |
+| `pedidos` | Cada pedido feito, ligando cliente, funcionário e produto |
+| `info_produtos` | Ingredientes e fornecedor de cada produto |
+| `backup_pedidos` | Cópia de segurança da tabela de pedidos |
 
 A tabela `pedidos` é o centro do modelo: ela tem chaves estrangeiras para `clientes`, `funcionarios` e `produtos`, e é a partir dela que sai a maior parte das análises.
 
@@ -33,16 +33,16 @@ Ou abra o arquivo no MySQL Workbench e execute. Depois é só rodar as consultas
 
 As consultas estão organizadas em quatro níveis de complexidade, em `consultas_restaurante.sql`. Cada uma responde a uma pergunta específica.
 
-**Básico — filtros e ordenação**
+**Básico (filtros e ordenação)**
 Seleção de pratos principais acima de um valor, busca de clientes por padrão de nome, pedidos por status e produtos dentro de uma faixa de preço. Aqui entram `WHERE`, `LIKE`, `BETWEEN` e `ORDER BY`.
 
-**Agregação — agrupar e resumir**
+**Agregação (agrupar e resumir)**
 Quantos produtos existem por categoria e qual o preço médio de cada uma, total de itens vendidos por dia, categorias acima de um preço médio e a distribuição de status dos pedidos. Uso de `GROUP BY`, `HAVING` e funções agregadas (`COUNT`, `SUM`, `AVG`).
 
-**JOINs — cruzando tabelas**
-Detalhe completo dos pedidos juntando as quatro tabelas, faturamento por categoria, clientes que nunca compraram, total gasto por cliente e desempenho dos funcionários. Aqui mostro a diferença prática entre `INNER JOIN` (só quem tem correspondência) e `LEFT JOIN` (que mantém clientes ou funcionários mesmo sem pedidos — útil pra auditoria de ausência).
+**JOINs (cruzando tabelas)**
+Detalhe completo dos pedidos juntando as quatro tabelas, faturamento por categoria, clientes que nunca compraram, total gasto por cliente e desempenho dos funcionários. Aqui mostro a diferença prática entre `INNER JOIN` (só quem tem correspondência) e `LEFT JOIN` (que mantém clientes ou funcionários mesmo sem pedidos, útil pra auditoria de ausência).
 
-**Avançado — subqueries e funções de janela**
+**Avançado (subqueries e funções de janela)**
 Produtos acima da média geral de preço, ranking de mais vendidos comparando `RANK`, `DENSE_RANK` e `ROW_NUMBER`, ranking de faturamento dentro de cada categoria com `PARTITION BY`, total por cliente via subquery correlacionada, e ingredientes de cada produto.
 
 ## O que esse projeto cobre
@@ -63,6 +63,6 @@ MySQL 8.0 e MySQL Workbench.
 
 ## Arquivos do repositório
 
-- `Banco_De_Dados_Restaurante.sql` — dump completo do banco (estrutura, dados, view e funções)
-- `consultas_restaurante.sql` — todas as consultas analíticas, comentadas e separadas por nível
-- `README.md` — este arquivo
+- `Banco_De_Dados_Restaurante.sql`: dump completo do banco (estrutura, dados, view e funções)
+- `consultas_restaurante.sql`: todas as consultas analíticas, comentadas e separadas por nível
+- `README.md`: este arquivo
